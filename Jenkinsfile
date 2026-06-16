@@ -5,7 +5,8 @@ pipeline {
 
         stage('Clone') {
             steps {
-                git 'https://github.com/vickypatil2465/SimpleWebApp.git'
+                git branch: 'main',
+                    url: 'https://github.com/vickypatil2465/SimpleWebApp.git'
             }
         }
 
@@ -17,8 +18,18 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                sh '''
-                cp index.html /var/www/html/
+                bat '''
+                if not exist "D:\\MuPractical\\SimpleWebApp" mkdir "D:\\MuPractical\\SimpleWebApp"
+                copy /Y index.html "D:\\MuPractical\\SimpleWebApp\\"
+                '''
+            }
+        }
+
+        stage('Start HTTP Server') {
+            steps {
+                bat '''
+                cd /d "D:\\MuPractical\\SimpleWebApp"
+                start /B python -m http.server 8080
                 '''
             }
         }
